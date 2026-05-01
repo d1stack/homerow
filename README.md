@@ -3,7 +3,8 @@
 ## Main flow
 
 
-```flowchart TD
+```mermaid
+flowchart TD
     A[Key event] --> B{Key down or key up?}
 
     B -->|Down| C{Is key a layer key?}
