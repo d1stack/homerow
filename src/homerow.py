@@ -19,7 +19,7 @@ logging.basicConfig(
     format="%(levelname)s: %(message)s",
 )
 
-DEBUG_EVENTS = False
+DEBUG_EVENTS = True
 
 
 # =========================
@@ -52,11 +52,11 @@ HOME_ROW_MODS = {
 
     # Right side: ;LK
     ecodes.KEY_SEMICOLON: "LEFT_CTRL",
-    ecodes.KEY_L: "LEFT_SHIFT",
-    ecodes.KEY_K: "LEFT_ALT",
+    # ecodes.KEY_L: "LEFT_SHIFT",
+    # ecodes.KEY_K: "LEFT_ALT",
 
     # Experimental: tap M -> M, hold M -> Esc
-    ecodes.KEY_M: "ESC",
+    # ecodes.KEY_M: "ESC",
 }
 
 MODIFIER_ACTIONS = {
@@ -72,7 +72,8 @@ MODIFIER_ACTIONS = {
 # tap F  -> F
 # hold F -> Layer A active while F is held
 LAYER_KEYS = {
-    ecodes.KEY_F: "A",
+    ecodes.KEY_F: "MOVEMENTS",
+    ecodes.KEY_SPACE: "SPECIALS",
 }
 
 # Sticky layer trigger.
@@ -80,7 +81,7 @@ LAYER_KEYS = {
 # Space + F -> Layer A becomes sticky.
 # Sticky layer remains active until Esc.
 STICKY_PREFIX_KEYS = {
-    ecodes.KEY_SPACE,
+    ecodes.KEY_1,
 }
 
 STICKY_CANCEL_KEY = ecodes.KEY_ESC
@@ -97,14 +98,26 @@ STICKY_CANCEL_KEY = ecodes.KEY_ESC
 #
 # Adjust this map freely.
 LAYER_MAPS = {
-    "A": {
+    "MOVEMENTS": {
+        ecodes.KEY_H: ("KEY_LEFT",),                   # Left
+        ecodes.KEY_J: ("KEY_DOWN",),                  # Down
+        ecodes.KEY_K: ("KEY_UP",),                   # Up
+        ecodes.KEY_L: ("KEY_RIGHT",),                  # Right
+        ecodes.KEY_M: ("KEY_PAGEDOWN",),                  # Page Down
+        ecodes.KEY_COMMA: ("KEY_PAGEUP",),                  # Page Up
+    },
+    "SPECIALS": {
+        ecodes.KEY_Y: ("KEY_LEFTSHIFT", "KEY_8"),           # (
         ecodes.KEY_U: ("KEY_LEFTSHIFT", "KEY_9"),           # (
         ecodes.KEY_I: ("KEY_LEFTSHIFT", "KEY_0"),           # )
-        ecodes.KEY_O: ("KEY_LEFTBRACE",),                   # [
-        ecodes.KEY_P: ("KEY_RIGHTBRACE",),                  # ]
-        ecodes.KEY_Y: ("KEY_LEFTSHIFT", "KEY_LEFTBRACE"),   # {
-        ecodes.KEY_RIGHTBRACE: ("KEY_LEFTSHIFT", "KEY_RIGHTBRACE"),  # }
-    }
+        ecodes.KEY_O: ("KEY_EQUAL",),                   # =
+        ecodes.KEY_P: ("KEY_MINUS",),                  # -
+        ecodes.KEY_H: ("KEY_LEFTSHIFT", "KEY_MINUS"),   # _
+        ecodes.KEY_J: ("KEY_LEFTBRACE",),   # [
+        ecodes.KEY_K: ("KEY_RIGHTBRACE",),           # ]
+        ecodes.KEY_N: ("KEY_LEFTSHIFT", "KEY_LEFTBRACE"),   # {
+        ecodes.KEY_M: ("KEY_LEFTSHIFT", "KEY_RIGHTBRACE"),           # }
+    },
 }
 
 
